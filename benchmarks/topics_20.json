@@ -1,0 +1,162 @@
+[
+  {
+    "topic_id": "TOPIC-01",
+    "category": "显存与推理优化",
+    "title": "12GB 消费级显卡运行 9B 模型上下文扩展策略",
+    "query": "在 12GB 消费级显卡部署 Q4 量化 9B 模型时，为什么开启 FlashAttention 和 q8_0 KV Cache 能稳定跑 16K 上下文？如果强行上 32K FP16 会触发什么硬件瓶颈？结合实测部署表给出延迟与显存数据。",
+    "gold_source_ids": ["DOC-201", "DOC-204", "DOC-205", "SQL-52B2E4E87A"],
+    "reference_facts": ["48%", "16384", "10.4", "1800ms"]
+  },
+  {
+    "topic_id": "TOPIC-02",
+    "category": "显存与推理优化",
+    "title": "高并发长上下文下的 FP8 KV Cache 与 PagedAttention 协同优化",
+    "query": "在 24K 上下文重压与高并发场景下，FP8 KV Cache 量化对双卡节点峰值显存、吞吐与数学推理精度的影响是什么？配合 vLLM PagedAttention 切块能把显存碎片降到多少？对照实测配置对比成本与 TTFT。",
+    "gold_source_ids": ["DOC-202", "DOC-203", "SQL-52B2E4E87A"],
+    "reference_facts": ["29.4", "18%", "1.2", "4%"]
+  },
+  {
+    "topic_id": "TOPIC-03",
+    "category": "显存与推理优化",
+    "title": "27B 模型投机采样加速与 CPU Offload 性能红线对比",
+    "query": "针对 27B 本地旗舰模型生成带引用的深度研究报告，投机采样能带来多大吞吐倍速和显存代价？为什么不能靠开启 CPU Offload 来勉强塞进小显存显卡？对比 27B 基准速度给出分析。",
+    "gold_source_ids": ["DOC-205", "DOC-206", "SQL-BENCH"],
+    "reference_facts": ["1.65", "1.8GB", "17.5", "41.2"]
+  },
+  {
+    "topic_id": "TOPIC-04",
+    "category": "显存与推理优化",
+    "title": "长上下文显存膨胀与动态 token 预算闭环防溢出",
+    "query": "当输入上下文拉长时为什么只压低权重到 4-bit 仍会 OOM？DeepResearch-Agent 在提示词装配阶段如何结合 3 字节估算与真实 prompt_eval_count 防止静默截断，与硬件侧 KV 量化如何互补？",
+    "gold_source_ids": ["DOC-201", "DOC-204", "DOC-212", "SQL-52B2E4E87A"],
+    "reference_facts": ["14.5GB", "0.85", "prompt_eval_count", "q8_0"]
+  },
+  {
+    "topic_id": "TOPIC-05",
+    "category": "显存与推理优化",
+    "title": "MoE 30B-A3B 稀疏模型与稠密 9B/14B 的单卡部署边界",
+    "query": "MoE 模型 qwen3-moe:30b-a3b 每次前向仅激活 3B 参数、速度极快，它能否直接部署在 12GB 消费级单卡上？对比稠密 9B 和 14B 模型的静态显存、Pass@1 和 tokens/s 给出选型建议。",
+    "gold_source_ids": ["DOC-205", "DOC-208", "SQL-BENCH"],
+    "reference_facts": ["18.8", "79.4", "76.5", "82.4"]
+  },
+  {
+    "topic_id": "TOPIC-06",
+    "category": "异构模型路由与并发调度",
+    "title": "9B 规划审查 + 27B 综合异构路由延迟与成本收益",
+    "query": "为什么在深度研究链路中可以将 75% 的调用交给本机 9B 而把终稿综合路由给 27B？对照实测部署配置表，说明异构路由相比全量 27B 串行在端到端延迟、显存与月成本上的具体降幅。",
+    "gold_source_ids": ["DOC-207", "SQL-BENCH", "SQL-52B2E4E87A"],
+    "reference_facts": ["52%", "9.6", "1480", "4300"]
+  },
+  {
+    "topic_id": "TOPIC-07",
+    "category": "异构模型路由与并发调度",
+    "title": "在线研究服务 SLA 首字延迟红线与并发降级保护",
+    "query": "当工作台将 P99 首字延迟（TTFT）SLA 设为 450ms 时，单节点稳态并发上限是多少？参考各型号模型 TTFT 与部署实测表，哪些配置已经违背 SLA 红线，过载时应触发什么策略？",
+    "gold_source_ids": ["DOC-209", "SQL-BENCH", "SQL-52B2E4E87A"],
+    "reference_facts": ["450ms", "48", "480", "540"]
+  },
+  {
+    "topic_id": "TOPIC-08",
+    "category": "异构模型路由与并发调度",
+    "title": "LangGraph Map-Reduce 并发限流与代理网络 TLS 抗抖动",
+    "query": "为什么默认不限制并发的 Map-Reduce 子图在跨代理网络检索网页时容易触发连接异常或限流？设置 max_concurrency=2 并搭配怎样的 HTTP/重试策略可以把检索失败率压到 0？",
+    "gold_source_ids": ["DOC-210", "DOC-219", "SQL-52B2E4E87A"],
+    "reference_facts": ["15", "max_concurrency=2", "Connection: close", "429"]
+  },
+  {
+    "topic_id": "TOPIC-09",
+    "category": "异构模型路由与并发调度",
+    "title": "端云混合路由的隐私不出域分工与超时熔断机制",
+    "query": "企业内网部署如何兼顾私有文档隐私安全与云端强模型能力？端云混合路由在本地 9B 与远程 deepseek-v3-api 之间如何分工，遇到上游超时 30 秒时怎么兜底，两者性能差距如何？",
+    "gold_source_ids": ["DOC-207", "DOC-211", "SQL-BENCH"],
+    "reference_facts": ["91.8", "30", "qwen3.5:9b", "27B"]
+  },
+  {
+    "topic_id": "TOPIC-10",
+    "category": "异构模型路由与并发调度",
+    "title": "投机采样与异构路由组合下多节点延迟预算拆解",
+    "query": "假设要在保持 27B 级报告质量的前提下进一步压低长报告生成耗时，把 9B+27B 异构路由与 1.5B 草稿投机采样组合使用时，各自作用于链路的哪一阶段？需要留出多少额外显存与延迟预算？",
+    "gold_source_ids": ["DOC-206", "DOC-207", "DOC-212", "SQL-52B2E4E87A"],
+    "reference_facts": ["1.65", "9.6", "52%", "0.85"]
+  },
+  {
+    "topic_id": "TOPIC-11",
+    "category": "RAG 局限与引用门禁",
+    "title": "朴素单次 RAG 多跳失败机理与确定性 Citation Gate 防护",
+    "query": "为什么 7B–9B 小模型在朴素单次 RAG 中会产生 28% 的引用幻觉，且多跳召回常低于 45%？DeepResearch-Agent 怎样用确定性 Citation Gate 与多轮反馈重试把格式层虚构引用压到 0%？",
+    "gold_source_ids": ["DOC-213", "DOC-214", "SQL-BENCH"],
+    "reference_facts": ["28%", "45%", "3", "76.5"]
+  },
+  {
+    "topic_id": "TOPIC-12",
+    "category": "RAG 局限与引用门禁",
+    "title": "思维链 <think> 标签清理对引用门禁与 JSON 解析的保护",
+    "query": "为什么启用思维链的推理模型输出 <think> 草稿会击穿 JSON 审查解析和引用核验？strip_think_tags() 如何处理未采信候选 ID，在预算缩容与跨来源引用核验链路中分别在何时介入？",
+    "gold_source_ids": ["DOC-212", "DOC-214", "DOC-215", "SQL-BENCH"],
+    "reference_facts": ["<think>", "strip_think_tags", "prompt_eval_count", "qwen3.5:9b"]
+  },
+  {
+    "topic_id": "TOPIC-13",
+    "category": "RAG 局限与引用门禁",
+    "title": "多路混合召回 + 交叉重排模型在精确参数检索中的协同",
+    "query": "为什么面对环境变量名或 SSL 报错码时纯向量检索容易漏召回，而表格被固定字符切分又会丢失列名语义？结合 bge-reranker-v2-m3 的显存与首字耗时指标说明双路召回精排架构。",
+    "gold_source_ids": ["DOC-217", "DOC-218", "SQL-BENCH"],
+    "reference_facts": ["Top-30", "1.2", "18", "420.0"]
+  },
+  {
+    "topic_id": "TOPIC-14",
+    "category": "RAG 局限与引用门禁",
+    "title": "跨来源数值冲突审查机制与禁止算术平均的原则",
+    "query": "当本地 SQL 实测表与网页资料对同一模型显存或耗时给出不同数字时，为什么不能直接取平均值？review_evidence 节点如何通过 conflicts 与 follow_up_queries 处理冲突并写进报告提示词？",
+    "gold_source_ids": ["DOC-216", "DOC-219", "SQL-BENCH", "SQL-52B2E4E87A"],
+    "reference_facts": ["conflicts", "follow_up_queries", "17.5", "29.4"]
+  },
+  {
+    "topic_id": "TOPIC-15",
+    "category": "RAG 局限与引用门禁",
+    "title": "间接提示注入防御与引用门禁的纵深安全边界",
+    "query": "如果在第三方网页或上传 PDF 中藏有要求模型忽略规则或伪造引用的恶意指令，系统提示词隔离与 Citation Gate 各自拦截哪一层风险？结合朴素 RAG 幻觉问题对比纵深防御效果。",
+    "gold_source_ids": ["DOC-213", "DOC-214", "DOC-222", "SQL-BENCH"],
+    "reference_facts": ["28%", "Citation Gate", "0%", "54.0"]
+  },
+  {
+    "topic_id": "TOPIC-16",
+    "category": "LangGraph 编排与安全工程",
+    "title": "LangGraph Send() 并行乱序消除与确定性归并设计",
+    "query": "LangGraph 通过 Send() 并行执行多个研究子图时，为什么线程完成顺序随机仍能保证每次喂给模型的证据顺序完全稳定？对比无并发与并发限流在归并排序与延迟上的配合。",
+    "gold_source_ids": ["DOC-210", "DOC-219", "SQL-52B2E4E87A"],
+    "reference_facts": ["round_index", "query_index", "source_id", "max_concurrency=2"]
+  },
+  {
+    "topic_id": "TOPIC-17",
+    "category": "LangGraph 编排与安全工程",
+    "title": "SqliteSaver 纯 JSON 状态约束与 snapshot.next 精确检查点恢复",
+    "query": "为什么 LangGraph State 禁止直接存放检索器或模型客户端对象？列表查询与断点续跑怎样通过只读骨架图获取真实 snapshot.next，从而精确区分审查中断与综合中断？",
+    "gold_source_ids": ["DOC-219", "DOC-220", "SQL-52B2E4E87A"],
+    "reference_facts": ["ResearchRuntime", "snapshot.next", "SqliteSaver", "get_state"]
+  },
+  {
+    "topic_id": "TOPIC-18",
+    "category": "LangGraph 编排与安全工程",
+    "title": "只读 SQLite 沙箱与线上 Text-to-SQL AST 白名单防注入",
+    "query": "当前 DeepResearch-Agent 怎样在打开本地 SQLite 时从 URI 和 PRAGMA 两层杜绝写入破坏？若未来上线接入 PostgreSQL 业务库让模型生成 SQL，还必须增加哪几道 AST 校验与资源防护？",
+    "gold_source_ids": ["DOC-218", "DOC-221", "SQL-BENCH"],
+    "reference_facts": ["?mode=ro", "PRAGMA query_only = ON", "sqlglot", "LIMIT"]
+  },
+  {
+    "topic_id": "TOPIC-19",
+    "category": "LangGraph 编排与安全工程",
+    "title": "MCP Server 双传输架构与核心研究引擎解耦实践",
+    "query": "为什么把 deep_research 核心引擎封装为 MCP Server 后既支持 stdio 子进程接入 IDE 又支持 streamable-http 联调？它在路径参数和运行时依赖隔离上守住了哪些工程安全边界？",
+    "gold_source_ids": ["DOC-220", "DOC-223", "SQL-52B2E4E87A"],
+    "reference_facts": ["stdio", "streamable-http", "_safe_path", "@server.tool"]
+  },
+  {
+    "topic_id": "TOPIC-20",
+    "category": "LangGraph 编排与安全工程",
+    "title": "Windows 文件锁规避、幂等上传目录与全栈检索可靠性",
+    "query": "在 Windows 下运行工作台允许用户上传 PDF 和 CSV 时，为什么会出现 WinError 5 拒绝访问？通过 BytesIO 流读取、内容指纹批次隔离和结构化表格解析如何一并解决锁冲突与跨编码乱码？",
+    "gold_source_ids": ["DOC-221", "DOC-224", "SQL-52B2E4E87A"],
+    "reference_facts": ["WinError 5", "BytesIO", "SHA256", "query_only"]
+  }
+]

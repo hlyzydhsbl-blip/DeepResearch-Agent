@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.deep_research/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db

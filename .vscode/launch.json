@@ -1,0 +1,196 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python 调试程序: 当前文件",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true,
+            "console": "integratedTerminal",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            }
+        },
+        {
+            "name": "DeepResearch-Agent：单元测试调试（unittest）",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "unittest",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true,
+            "console": "integratedTerminal",
+            "args": [
+                "discover",
+                "-s",
+                "tests",
+                "-v"
+            ]
+        },
+        {
+            "name": "DeepResearch-Agent：教师服务器 Qwen 3.8 27B",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\day1_native_react_agent.py",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "console": "integratedTerminal",
+            "args": [
+                "--setup-demo",
+                "--provider",
+                "server",
+                "--model",
+                "qwen3.8:27b"
+            ],
+            "env": {
+                "SERVER_LLM_BASE_URL": "http://127.0.0.1:11435/v1"
+            }
+        },
+        {
+            "name": "DeepResearch-Agent：DeepSeek API",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "deep_research.cli",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env",
+            "args": [
+                "--query",
+                "qwen 模型性能与显存",
+                "--web-provider",
+                "tavily",
+                "--provider",
+                "api",
+                "--model",
+                "deepseek-chat",
+                "--api-key-env",
+                "DEEPSEEK_API_KEY",
+                "--thread-id",
+                "research-70285a77fbb1",
+                "--resume"
+            ]
+        },
+        {
+            "name": "DeepResearch-Agent：本机 Ollama Qwen 3.5 9B",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "deep_research.cli",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env",
+            "args": [
+                "--query",
+                "比较 qwen3.5:9b 与 qwen3.8:27b 的性能、显存需求和部署限制，并给出 12GB 显卡建议",
+                "--web-provider",
+                "tavily",
+                "--provider",
+                "local",
+                "--model",
+                "qwen3.5:9b",
+                "--context-budget",
+                "8192",
+                "--num-ctx",
+                "16384"
+            ]
+        },
+        {
+            "name": "DeepResearch-Agent：单线程跟读调试（LangGraph 串行）",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "deep_research.cli",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env",
+            "justMyCode": true,
+            "args": [
+                "--query",
+                "qwen 模型性能与显存",
+                "--web-provider",
+                "tavily",
+                "--provider",
+                "api",
+                "--model",
+                "deepseek-chat",
+                "--api-key-env",
+                "DEEPSEEK_API_KEY",
+                "--max-concurrency",
+                "1",
+                "--max-reflections",
+                "1",
+                "--web-results",
+                "2"
+            ]
+        },
+        {
+            "name": "DeepResearch-Agent：MCP 服务（stdio）",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\mcp_server.py",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env"
+        },
+        {
+            "name": "DeepResearch-Agent：MCP 服务（HTTP 断点调试）",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}\\mcp_server.py",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env",
+            "justMyCode": true,
+            "args": [
+                "--transport",
+                "streamable-http",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8000"
+            ]
+        },
+        {
+            "name": "DeepResearch-Agent：Streamlit 研究工作台",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true,
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env",
+            "args": [
+                "run",
+                "streamlit_app.py",
+                "--server.headless",
+                "true"
+            ]
+        },
+        {
+            "name": "DeepResearch-Agent：20 主题基准评测（Step 6）",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "deep_research.benchmark",
+            "python": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true,
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}\\.env",
+            "args": [
+                "--preset",
+                "api_default",
+                "--limit",
+                "3"
+            ]
+        }
+    ]
+}
